@@ -361,7 +361,7 @@ fn external_player_link_and_callback_with_vidhub() {
 }
 
 #[test]
-fn external_player_link_and_callback_with_cinemaxplayer() {
+fn external_player_link_and_callback_with_cineultra() {
     let stream = Stream {
         source: StreamSource::Url {
             url: Url::from_str("http://example.com/stream").unwrap(),
@@ -376,7 +376,7 @@ fn external_player_link_and_callback_with_cinemaxplayer() {
     let streaming_server_url = Some(Url::parse(STREAMING_SERVER_URL).unwrap());
 
     let settings = Settings {
-        player_type: Some("cinemaxplayer".to_string()),
+        player_type: Some("cineultra".to_string()),
         streaming_server_url: Url::parse(STREAMING_SERVER_URL).unwrap(),
         ..Default::default()
     };
@@ -388,7 +388,7 @@ fn external_player_link_and_callback_with_cinemaxplayer() {
     assert_eq!(
         open_player.visionos,
         Some(
-            "cinemaxplayer://playback?url=http%3A%2F%2Fexample.com%2Fstream&on-success=stremio%3A%2F%2F%2Fplayer%3FexternalPlayerSuccess%3D1&on-failed=stremio%3A%2F%2F%2Fplayer%3FexternalPlayerSuccess%3D0"
+            "cineultra://playback?url=http%3A%2F%2Fexample.com%2Fstream&on-success=stremio%3A%2F%2F%2Fplayer%3FexternalPlayerSuccess%3D1&on-failed=stremio%3A%2F%2F%2Fplayer%3FexternalPlayerSuccess%3D0"
                 .to_string()
         )
     );
